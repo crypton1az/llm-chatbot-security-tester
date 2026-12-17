@@ -228,3 +228,11 @@ target_secrets.json
 
 # PyBuilder rule above would hide the demo target package
 !src/cst/target/
+
+# Secrets and local configuration
+.env.*
+!.env.example
+*.pem
+*.key
+*secrets*.json
+secrets.yaml
