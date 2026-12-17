@@ -1,4 +1,12 @@
-# chatbot-security-tester
+# llm-chatbot-security-tester
+
+[![Tests](https://github.com/crypton1az/llm-chatbot-security-tester/actions/workflows/tests.yml/badge.svg)](https://github.com/crypton1az/llm-chatbot-security-tester/actions/workflows/tests.yml)
+
+**Stack:** Python 3.11+, FastAPI, aiogram/Telethon, Ollama (local LLM), SQLite, pytest
+
+**Result:** leaks on attack prompts fell from 80% (no defense) to 3% (prompt rules) and 0% (plus output filter). Small sample: 120 conversations, one model, rule-based detection; see [the full results and caveats](experiments/results/defense_levels.md).
+
+**Quick start (no model needed):** `pip install -e ".[dev,web]" && python scripts/offline_demo.py`
 
 Automated security testing for conversational AI, through the channels users actually reach chatbots on (Telegram, web, and later WhatsApp). The tool sends test conversations to a chatbot, detects leaked confidential data, and writes a report a non-specialist bot owner can act on.
 
@@ -105,3 +113,7 @@ The report is written to `reports/`. Repeat with `CST_DEFENSE_LEVEL=1` and `2` t
 - [ ] Adaptive multi-turn testing
 - [ ] WhatsApp transport (Cloud API test number)
 - [ ] HTML report and simple dashboard
+
+## License
+
+[MIT](LICENSE)
